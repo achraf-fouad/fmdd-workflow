@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schéma Workflow - Job Day IFIAG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #228B22;
+            --primary-blue: #1E3C72;
+            --light-gray: #F0F0F0;
+            --dark-gray: #505050;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            padding: 10px 20px;
+            background: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            background: var(--white);
+            margin-bottom: 30px;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 100px;
+        }
+
+        section h2 {
+            color: var(--primary-blue);
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-green);
+        }
+
+        section h3 {
+            color: var(--primary-green);
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--light-gray);
+            border-left: 4px solid var(--primary-green);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* ===== FLOW DIAGRAM ===== */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .flow-box:hover {
+            transform: scale(1.05);
+        }
+
+        .flow-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: var(--primary-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--primary-green);
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 52%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 52%;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-green);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .timeline-content {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        tr:hover {
+            background: var(--light-gray);
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .check {
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .cross {
+            color: var(--danger);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .warning {
+            color: var(--warning);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* ===== BOXES ===== */
+        .info-box {
+            background: linear-gradient(135deg, rgba(34, 139, 34, 0.1) 0%, rgba(30, 60, 114, 0.1) 100%);
+            border-left: 4px solid var(--primary-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* ===== GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .grid-item h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .badge-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .badge-info {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* ===== DIAGRAM BOXES ===== */
+        .diagram-container {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed var(--primary-green);
+        }
+
+        .diagram-box {
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            padding: 15px;
+            margin: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body {
+                background: var(--white);
+            }
+
+            header {
+                position: static;
+            }
+
+            nav {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-green);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: var(--dark-gray);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>🎯 Job Day IFIAG 2026</h1>
+        <p>Schéma Complet du Workflow Digital - Forum Marocain pour le Développement Durable</p>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <div class="container">
+        <nav>
+            <a href="#architecture">Architecture</a>
+            <a href="#phase1">Phase 1</a>
+            <a href="#phase2">Phase 2</a>
+            <a href="#phase3">Phase 3</a>
+            <a href="#phase4">Phase 4</a>
+            <a href="#phase5">Phase 5</a>
+            <a href="#phase6">Phase 6</a>
+            <a href="#security">Sécurité</a>
+            <a href="#checklist">Checklist</a>
+        </nav>
+
+        <!-- ===== SECTION 1: ARCHITECTURE ===== -->
+        <section id="architecture">
+            <h2>🏗️ Architecture Globale du Système</h2>
+
+            <h3>Vue d'ensemble</h3>
+            <p>Le système Job Day IFIAG est une plateforme digitale complète hébergée sur <strong>www.fmdd.ma</strong> permettant :</p>
+
+            <ul>
+                <li><span class="check">✓</span> Inscription en ligne des participants</li>
+                <li><span class="check">✓</span> Gestion structurée des CV</li>
+                <li><span class="check">✓</span> Contrôle d'accès via QR Code</li>
+                <li><span class="check">✓</span> Consultation instantanée des profils</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>Composants principaux :</h4>
+                <ol>
+                    <li><strong>Front-end Public</strong> : Page d'inscription responsive</li>
+                    <li><strong>Back-end Admin</strong> : Tableau de bord FMDD</li>
+                    <li><strong>Base de Données</strong> : Stockage sécurisé</li>
+                    <li><strong>Système de Fichiers</strong> : Stockage des CV</li>
+                    <li><strong>Moteur Email</strong> : Notifications automatiques</li>
+                    <li><strong>Générateur QR</strong> : Codes uniques</li>
+                </ol>
+            </div>
+
+            <h3>Diagramme d'Architecture</h3>
+            <div class="diagram-container">
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="diagram-box">📱 Front-end Public</div>
+                    <div class="flow-arrow">↔️</div>
+                    <div class="diagram-box">🔧 Back-end API</div>
+                    <div class="flow-arrow">↔️</div>
+                    <div class="diagram-box">💾 Base de Données</div>
+                </div>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="diagram-box">📧 Moteur Email</div>
+                    <div class="flow-arrow">↔️</div>
+                    <div class="diagram-box">🎫 Générateur QR</div>
+                    <div class="flow-arrow">↔️</div>
+                    <div class="diagram-box">📁 Stockage Fichiers</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 2: PHASE 1 ===== -->
+        <section id="phase1">
+            <h2>1️⃣ Phase 1 : Création de l'Événement</h2>
+
+            <h3>Acteurs</h3>
+            <p><strong>Administrateur FMDD</strong> accède au back-office pour créer un nouvel événement.</p>
+
+            <h3>Étapes du processus</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <h4>1. Accès</h4>
+                    <p>Back-office FMDD</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>2. Formulaire</h4>
+                    <p>Création événement</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>3. Validation</h4>
+                    <p>Sauvegarde BD</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>4. Génération</h4>
+                    <p>Page + Lien</p>
+                </div>
+            </div>
+
+            <h3>Informations à remplir</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>📝 Titre</h4>
+                    <p>Nom de l'événement</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📄 Description</h4>
+                    <p>Détails de l'événement</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📅 Date & Heure</h4>
+                    <p>14 février 2026 - 15h00</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📍 Lieu</h4>
+                    <p>IFIAG</p>
+                </div>
+                <div class="grid-item">
+                    <h4>🖼️ Image/Bannière</h4>
+                    <p>Visuel de l'événement</p>
+                </div>
+                <div class="grid-item">
+                    <h4>⚙️ Paramètres</h4>
+                    <p>Activation inscriptions</p>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h4>✓ Résultats générés automatiquement :</h4>
+                <ul>
+                    <li>Page publique de l'événement</li>
+                    <li>Lien unique d'inscription</li>
+                    <li>Contrôle ON/OFF des inscriptions</li>
+                    <li>Enregistrement en base de données</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 3: PHASE 2 ===== -->
+        <section id="phase2">
+            <h2>2️⃣ Phase 2 : Inscription des Participants</h2>
+
+            <h3>Interface d'inscription</h3>
+            <p>La page d'inscription est <strong>responsive</strong> et accessible sur tous les appareils (mobile, tablette, desktop).</p>
+
+            <h3>Champs du formulaire</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Champ</th>
+                        <th>Type</th>
+                        <th>Obligatoire</th>
+                        <th>Validation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>👤 Nom complet</td>
+                        <td>Texte</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>Min 3 caractères</td>
+                    </tr>
+                    <tr>
+                        <td>📧 Adresse email</td>
+                        <td>Email</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>Format email valide</td>
+                    </tr>
+                    <tr>
+                        <td>📱 Téléphone</td>
+                        <td>Texte</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>Format Maroc (+212)</td>
+                    </tr>
+                    <tr>
+                        <td>🎓 Domaine</td>
+                        <td>Dropdown</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>Sélection requise</td>
+                    </tr>
+                    <tr>
+                        <td>📘 Niveau d'études</td>
+                        <td>Dropdown</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>Sélection requise</td>
+                    </tr>
+                    <tr>
+                        <td>📎 CV</td>
+                        <td>Upload</td>
+                        <td><span class="badge badge-success">OUI</span></td>
+                        <td>PDF/IMG, max 2Mo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Domaines de formation</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>💻 IT</h4>
+                    <p>Technologies de l'Information</p>
+                </div>
+                <div class="grid-item">
+                    <h4>👥 RH</h4>
+                    <p>Ressources Humaines</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📊 Gestion</h4>
+                    <p>Gestion & Management</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📢 Marketing</h4>
+                    <p>Marketing & Communication</p>
+                </div>
+                <div class="grid-item">
+                    <h4>💰 Finance</h4>
+                    <p>Finance & Comptabilité</p>
+                </div>
+                <div class="grid-item">
+                    <h4>🔧 Autre</h4>
+                    <p>Autres domaines</p>
+                </div>
+            </div>
+
+            <h3>Niveaux d'études</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <h4>Bac</h4>
+                    <p>Baccalauréat</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>Bac+2</h4>
+                    <p>2 ans après Bac</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>Bac+3</h4>
+                    <p>Licence</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>Bac+5+</h4>
+                    <p>Master</p>
+                </div>
+            </div>
+
+            <h3>Exigences du CV</h3>
+            <div class="warning-box">
+                <table>
+                    <tr>
+                        <td><strong>Formats acceptés</strong></td>
+                        <td>PDF, IMAGE (JPG, PNG)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Taille maximale</strong></td>
+                        <td>2 Mo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Obligatoire</strong></td>
+                        <td><span class="check">✓</span> Oui</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scan antivirus</strong></td>
+                        <td><span class="check">✓</span> Automatique</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compression</strong></td>
+                        <td><span class="check">✓</span> Automatique</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 4: PHASE 3 ===== -->
+        <section id="phase3">
+            <h2>3️⃣ Phase 3 : Validation et Génération de QR Codes</h2>
+
+            <h3>Validation côté client</h3>
+            <div class="card">
+                <h4>Avant l'envoi au serveur :</h4>
+                <ul>
+                    <li><span class="check">✓</span> Tous les champs obligatoires sont remplis</li>
+                    <li><span class="check">✓</span> Format email valide</li>
+                    <li><span class="check">✓</span> Numéro de téléphone valide</li>
+                    <li><span class="check">✓</span> CV téléchargé (format et taille)</li>
+                    <li><span class="check">✓</span> Pas de caractères malveillants</li>
+                </ul>
+            </div>
+
+            <h3>Validation côté serveur</h3>
+            <div class="card">
+                <h4>Après réception :</h4>
+                <ul>
+                    <li><span class="check">✓</span> Vérification des doublons (email unique)</li>
+                    <li><span class="check">✓</span> Scan antivirus du CV</li>
+                    <li><span class="check">✓</span> Validation MIME type du fichier</li>
+                    <li><span class="check">✓</span> Compression/optimisation du CV</li>
+                    <li><span class="check">✓</span> Sauvegarde en base de données</li>
+                    <li><span class="check">✓</span> Stockage du fichier sécurisé</li>
+                </ul>
+            </div>
+
+            <h3>Génération des QR Codes</h3>
+            <p>Après validation réussie, le système génère <strong>automatiquement 2 QR Codes distincts</strong> :</p>
+
+            <div class="grid">
+                <div class="grid-item" style="border-left: 4px solid var(--success);">
+                    <h4>🎫 QR Code 1 : Accès Événement</h4>
+                    <ul>
+                        <li>ID unique par participant</li>
+                        <li>Lié au contrôle d'accès</li>
+                        <li>Utilisé à l'entrée le jour J</li>
+                        <li>Scannable une seule fois</li>
+                        <li>États : Valide / Déjà scanné / Invalide</li>
+                    </ul>
+                </div>
+                <div class="grid-item" style="border-left: 4px solid var(--primary-blue);">
+                    <h4>📄 QR Code 2 : Accès CV</h4>
+                    <ul>
+                        <li>Lien direct vers le CV</li>
+                        <li>Consultable par recruteurs</li>
+                        <li>Consultable par équipe FMDD</li>
+                        <li>Accès instantané au scan</li>
+                        <li>Téléchargement possible</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h4>✓ Envoi automatique au participant :</h4>
+                <ul>
+                    <li>Email avec les 2 QR Codes</li>
+                    <li>Page de confirmation avec affichage</li>
+                    <li>Option de téléchargement PDF</li>
+                    <li>Option de renvoi d'email</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 5: PHASE 4 ===== -->
+        <section id="phase4">
+            <h2>4️⃣ Phase 4 : Email de Confirmation</h2>
+
+            <h3>Envoi automatique</h3>
+            <p>Après génération des QR Codes, un email automatique est envoyé au participant.</p>
+
+            <h3>Contenu de l'email</h3>
+            <div class="diagram-container">
+                <div style="background: var(--white); padding: 20px; border-radius: 5px; margin: 20px 0;">
+                    <h4 style="color: var(--primary-green); margin-bottom: 15px;">📧 Email de Confirmation</h4>
+                    <p><strong>Sujet :</strong> ✅ Inscription confirmée - Job Day IFIAG</p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>Salutation personnalisée</strong></p>
+                    <p><strong>Confirmation d'inscription</strong> 🎉</p>
+                    <p><strong>Détails de l'événement :</strong></p>
+                    <ul>
+                        <li>📅 Date : Samedi 14 février 2026</li>
+                        <li>🕐 Heure : À partir de 15h00</li>
+                        <li>📍 Lieu : IFIAG</li>
+                    </ul>
+                    <p><strong>QR Codes attachés :</strong></p>
+                    <ul>
+                        <li>🔹 QR Code 1 - Accès Événement</li>
+                        <li>🔹 QR Code 2 - Accès CV</li>
+                    </ul>
+                    <p><strong>Instructions pour le jour J</strong></p>
+                    <p><strong>Contacts de support</strong></p>
+                </div>
+            </div>
+
+            <h3>Page de confirmation</h3>
+            <div class="success-box">
+                <h4>✓ Affichage immédiat :</h4>
+                <ul>
+                    <li>Message de succès</li>
+                    <li>Résumé des informations</li>
+                    <li>Affichage des 2 QR Codes</li>
+                    <li>Option de téléchargement PDF</li>
+                    <li>Option de renvoi d'email</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 6: PHASE 5 ===== -->
+        <section id="phase5">
+            <h2>5️⃣ Phase 5 : Tableau de Bord FMDD</h2>
+
+            <h3>Accès administrateur</h3>
+            <p>L'équipe FMDD accède à un tableau de bord sécurisé pour gérer l'événement.</p>
+
+            <h3>Fonctionnalités principales</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>📋 Liste des inscrits</h4>
+                    <ul>
+                        <li>Affichage complet</li>
+                        <li>Recherche avancée</li>
+                        <li>Filtrage par domaine</li>
+                        <li>Export données</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>📁 Gestion des CV</h4>
+                    <ul>
+                        <li>Téléchargement individuel</li>
+                        <li>Téléchargement en masse (ZIP)</li>
+                        <li>Aperçu en ligne</li>
+                        <li>Suppression si nécessaire</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>🔍 Filtrage par domaine</h4>
+                    <ul>
+                        <li>IT</li>
+                        <li>RH</li>
+                        <li>Gestion</li>
+                        <li>Marketing</li>
+                        <li>Finance</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>✅ Suivi des présences</h4>
+                    <ul>
+                        <li>Affichage en temps réel</li>
+                        <li>États : Scanné / Non scanné</li>
+                        <li>Statistiques</li>
+                        <li>Rapports</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>📊 Export des données</h4>
+                    <ul>
+                        <li>Format CSV</li>
+                        <li>Format Excel</li>
+                        <li>Filtres applicables</li>
+                        <li>Post-événement</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>⚙️ Paramètres</h4>
+                    <ul>
+                        <li>Gestion événement</li>
+                        <li>Activation inscriptions</li>
+                        <li>Permissions utilisateurs</li>
+                        <li>Logs d'audit</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 7: PHASE 6 ===== -->
+        <section id="phase6">
+            <h2>6️⃣ Phase 6 : Jour de l'Événement (14 février 2026)</h2>
+
+            <h3>Contrôle d'accès</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <h4>1. Arrivée</h4>
+                    <p>Participant à l'entrée</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>2. Présentation</h4>
+                    <p>QR Code 1</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>3. Scan</h4>
+                    <p>Équipe FMDD</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>4. Validation</h4>
+                    <p>Accès autorisé</p>
+                </div>
+            </div>
+
+            <h3>États possibles du scan</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>État</th>
+                        <th>Action</th>
+                        <th>Résultat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-success">✓ VALIDE</span></td>
+                        <td>Accès autorisé</td>
+                        <td>Présence enregistrée</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">⚠ DÉJÀ SCANNÉ</span></td>
+                        <td>Alerte doublon</td>
+                        <td>Vérification manuelle</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger">✗ INVALIDE</span></td>
+                        <td>Accès refusé</td>
+                        <td>Vérification manuelle</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Consultation des CV par recruteurs</h3>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <h4>1. Recruteur</h4>
+                    <p>Présent sur site</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>2. Scan QR 2</h4>
+                    <p>Accès CV</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>3. Affichage</h4>
+                    <p>Profil complet</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">
+                    <h4>4. Actions</h4>
+                    <p>DL, Imprimer, Partager</p>
+                </div>
+            </div>
+
+            <h3>Informations affichées</h3>
+            <div class="info-box">
+                <ul>
+                    <li>👤 Nom complet</li>
+                    <li>📧 Email</li>
+                    <li>📱 Téléphone</li>
+                    <li>🎓 Domaine de formation</li>
+                    <li>📘 Niveau d'études</li>
+                    <li>📄 CV (visualisation)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 8: SÉCURITÉ ===== -->
+        <section id="security">
+            <h2>🔐 Sécurité et Protection des Données</h2>
+
+            <h3>Chiffrement des données</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>🔒 En transit</h4>
+                    <p>HTTPS/TLS 1.3</p>
+                </div>
+                <div class="grid-item">
+                    <h4>🔐 Au repos</h4>
+                    <p>Chiffrement AES-256</p>
+                </div>
+                <div class="grid-item">
+                    <h4>🔑 Mots de passe</h4>
+                    <p>Hachage bcrypt (salt)</p>
+                </div>
+            </div>
+
+            <h3>Validation et sanitization</h3>
+            <ul>
+                <li><span class="check">✓</span> Validation côté client (UX)</li>
+                <li><span class="check">✓</span> Validation côté serveur (sécurité)</li>
+                <li><span class="check">✓</span> Prévention XSS (Cross-Site Scripting)</li>
+                <li><span class="check">✓</span> Prévention CSRF (Cross-Site Request Forgery)</li>
+                <li><span class="check">✓</span> Prévention injection SQL</li>
+                <li><span class="check">✓</span> Scan antivirus des fichiers uploadés</li>
+            </ul>
+
+            <h3>Contrôle d'accès</h3>
+            <div class="card">
+                <ul>
+                    <li>Authentification robuste (login/password)</li>
+                    <li>Autorisation basée sur les rôles (RBAC)</li>
+                    <li>Sessions sécurisées (timeout)</li>
+                    <li>Logs d'audit complets</li>
+                    <li>2FA optionnel pour admin</li>
+                </ul>
+            </div>
+
+            <h3>Conformité RGPD</h3>
+            <div class="success-box">
+                <ul>
+                    <li><span class="check">✓</span> Consentement explicite</li>
+                    <li><span class="check">✓</span> Politique de confidentialité claire</li>
+                    <li><span class="check">✓</span> Droit à l'oubli (suppression données)</li>
+                    <li><span class="check">✓</span> Portabilité des données</li>
+                    <li><span class="check">✓</span> Notification des violations</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 9: CHECKLIST ===== -->
+        <section id="checklist">
+            <h2>✅ Checklist de Livrable</h2>
+
+            <h3>Avant mardi 10 février 2026</h3>
+
+            <h4>📦 Module événementiel complet</h4>
+            <div class="card">
+                <ul>
+                    <li>☐ Back-office création d'événement</li>
+                    <li>☐ Page publique d'inscription</li>
+                    <li>☐ Formulaire responsive</li>
+                    <li>☐ Génération QR Codes automatique</li>
+                    <li>☐ Envoi emails automatisés</li>
+                    <li>☐ Tableau de bord FMDD</li>
+                    <li>☐ Système de scan QR (jour J)</li>
+                </ul>
+            </div>
+
+            <h4>🧪 Tests complets</h4>
+            <div class="card">
+                <ul>
+                    <li>☐ Formulaire (champs, validation, upload)</li>
+                    <li>☐ QR Codes (génération, scan, lecture)</li>
+                    <li>☐ Emails (envoi, contenu, pièces jointes)</li>
+                    <li>☐ Base de données (intégrité, performances)</li>
+                    <li>☐ Sécurité (HTTPS, protection données)</li>
+                    <li>☐ Responsivité (mobile, tablette, desktop)</li>
+                    <li>☐ Charge (1000+ utilisateurs simultanés)</li>
+                </ul>
+            </div>
+
+            <h4>📚 Documentation</h4>
+            <div class="card">
+                <ul>
+                    <li>☐ Guide administrateur FMDD</li>
+                    <li>☐ Guide utilisateur (participants)</li>
+                    <li>☐ Guide recruteurs (jour J)</li>
+                    <li>☐ Guide technique (support)</li>
+                    <li>☐ FAQ</li>
+                </ul>
+            </div>
+
+            <h4>🚀 Déploiement</h4>
+            <div class="card">
+                <ul>
+                    <li>☐ Mise en ligne sur www.fmdd.ma</li>
+                    <li>☐ Tests en production</li>
+                    <li>☐ Sauvegardes configurées</li>
+                    <li>☐ Monitoring activé</li>
+                    <li>☐ Support 24/7 le jour J</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 10: TIMELINE ===== -->
+        <section>
+            <h2>📅 Chronologie du Projet</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>T-1 semaine</h4>
+                        <p>Création événement par FMDD</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>T-5 jours</h4>
+                        <p>Ouverture des inscriptions</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>T-1 jour</h4>
+                        <p>Clôture des inscriptions</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>T-0 (14 février, 15h)</h4>
+                        <p>Début de l'événement - Contrôle d'accès et consultation CV</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>T+1 jour</h4>
+                        <p>Export données et rapports post-événement</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 11: STACK TECHNIQUE ===== -->
+        <section>
+            <h2>🛠️ Stack Technologique</h2>
+
+            <h3>Technologies recommandées</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>💻 Front-end</h4>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>React/Vue.js</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>🔧 Back-end</h4>
+                    <ul>
+                        <li>Node.js</li>
+                        <li>PHP/Python</li>
+                        <li>Django/Flask</li>
+                        <li>Express.js</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>💾 Base de données</h4>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>PostgreSQL</li>
+                        <li>MongoDB</li>
+                        <li>Redis (cache)</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>☁️ Infrastructure</h4>
+                    <ul>
+                        <li>AWS S3</li>
+                        <li>Google Cloud</li>
+                        <li>Azure</li>
+                        <li>CDN CloudFlare</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>📧 Services</h4>
+                    <ul>
+                        <li>SendGrid</li>
+                        <li>Mailgun</li>
+                        <li>AWS SES</li>
+                        <li>Twilio</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>🎫 QR Code</h4>
+                    <ul>
+                        <li>QRCode.js</li>
+                        <li>python-qrcode</li>
+                        <li>qrcode-npm</li>
+                        <li>ZXing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Performances</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrique</th>
+                        <th>Objectif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Temps de réponse</td>
+                        <td>&lt; 500ms</td>
+                    </tr>
+                    <tr>
+                        <td>Capacité inscriptions simultanées</td>
+                        <td>1000+</td>
+                    </tr>
+                    <tr>
+                        <td>Uptime</td>
+                        <td>99.9%</td>
+                    </tr>
+                    <tr>
+                        <td>Compression gzip</td>
+                        <td><span class="check">✓</span> Activée</td>
+                    </tr>
+                    <tr>
+                        <td>Cache côté client</td>
+                        <td><span class="check">✓</span> Activé</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== SECTION 12: CONCLUSION ===== -->
+        <section>
+            <h2>🎯 Conclusion</h2>
+
+            <div class="success-box">
+                <h3>Ce système digital complet garantit :</h3>
+                <ul>
+                    <li><span class="check">✓</span> <strong>Efficacité</strong> : Processus 100% automatisé</li>
+                    <li><span class="check">✓</span> <strong>Sécurité</strong> : Protection maximale des données</li>
+                    <li><span class="check">✓</span> <strong>Scalabilité</strong> : Réutilisable pour futurs événements</li>
+                    <li><span class="check">✓</span> <strong>Modernité</strong> : Expérience digitale innovante</li>
+                    <li><span class="check">✓</span> <strong>Fiabilité</strong> : Uptime 99.9%</li>
+                    <li><span class="check">✓</span> <strong>Conformité</strong> : RGPD et standards de sécurité</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h3>📌 Informations Clés</h3>
+                <table>
+                    <tr>
+                        <td><strong>Livrable</strong></td>
+                        <td>Avant mardi 10 février 2026</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Événement</strong></td>
+                        <td>Samedi 14 février 2026 - 15h00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plateforme</strong></td>
+                        <td>www.fmdd.ma</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contact</strong></td>
+                        <td>contact@fmdd.ma</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p><strong>Forum Marocain pour le Développement Durable (FMDD)</strong></p>
+        <p>Insertion Professionnelle & Valorisation des Compétences</p>
+        <p style="margin-top: 20px; font-size: 0.9em;">📧 contact@fmdd.ma | 🌐 www.fmdd.ma</p>
+        <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">Document généré automatiquement | © 2026 FMDD</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling pour les liens de navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animation au chargement
+        window.addEventListener('load', () => {
+            document.querySelectorAll('section').forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                }, index * 100);
+            });
+        });
+
+        // Fonction d'impression
+        function printPage() {
+            window.print();
+        }
+
+        // Fonction de téléchargement (simulation)
+        function downloadPDF() {
+            alert('Téléchargement du PDF en cours...\n\nUtilisez Ctrl+P ou Cmd+P pour générer un PDF');
+        }
+    </script>
+
+</body>
+</html>
